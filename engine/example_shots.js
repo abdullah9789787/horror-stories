@@ -1,0 +1,32 @@
+const SH=[ // [first sentence, last sentence, fn(p 0..1, t)]
+[0,0,(p,t)=>{C([0,20,30],[0,12,17],sm(p),[0,1,-14],[0,3,-20])}],
+[1,2,(p,t)=>{mon.g.visible=true;mon.walk(t*3.2);mon.g.position.x=lp(-9,8,p);mon.g.position.z=-26;mon.g.rotation.y=Math.PI/2;C([-1.5,1.5,7],[-.5,1.7,3],p,[1,5.5,-26],null,48)}],
+[3,4,(p,t)=>{mon.g.visible=true;mon.walk(t*2.2);mon.g.position.x=1.5;mon.g.position.z=lp(-14,-5,p);C([-.8,.5,3],[-.8,.6,4],p,[1,1.5,-8],[1.4,8.6,-6],62)}],
+[5,5,(p,t)=>{salem.g.visible=true;salem.g.position.set(0,0,2);salem.A[0].rotation.set(0,0,-2.6+Math.sin(t*9)*.3);salem.A[1].rotation.x=-1.1;sl.visible=true;key.position.set(1,1.6,3.6);key.intensity=16;C([.4,1.5,6.6],[0,1.7,5.4],sm(p),[0,1.5,2])}],
+...[[6,poor,-3.2,7],[7,mid,0,13],[8,pro,3.2,9]].map(([k,m,X,I])=>[k,k,(p,t)=>{for(const[q,xx]of[[poor,-3.2],[mid,0],[pro,3.2]]){q.g.visible=true;q.g.position.set(xx,0,0);q.A[1].rotation.x=-1.25;q.hd.rotation.y=Math.sin(t+xx)*.25}pro.A[1].rotation.set(-1.45,0,.35+Math.sin(t*2)*.2);poor.face('fear');mid.face('flat');key.position.set(X+.8,1.5,1.7);key.intensity=I;C([X+.9,1.7,4.1],[X+.5,1.7,3.6],p,[X,1.5,0])}]),
+[9,9,(p,t)=>{key.position.set(MX,5,6);key.color.setHex(0xffe0a0);key.intensity=60;key.distance=30;C([MX-6,1.8,19],[MX+3,3.4,16],sm(p),[MX,4.6,-3])}],
+[10,11,(p,t)=>{granny(t);C([302.6,2.6,-147.2],[301.2,1.9,-148],sm(p),[300,1.6,-151])}],
+[12,12,(p,t)=>{granny(t);salem.g.visible=true;salem.g.position.set(301.6,0,-148.4);salem.g.rotation.y=Math.PI+.55;salem.A[0].rotation.x=-.5;C([302.9,2.6,-146.6],[302.8,2.5,-146.8],p,[300.5,1.5,-151])}],
+[13,13,(p,t)=>{granny(t*.2);gran.face('wide');gran.hd.rotation.y=lp(.9,0,sm(p*2.5));key.position.set(300.8,1.4,-148.3);key.color.setHex(0x7f9cff);key.intensity=3;C([300,2,-148.2],[300,2.02,-149.2],sm(p),[300,2.05,-151])}],
+[14,14,(p,t)=>{const f=h(Math.floor(t*14))>.42?1:.12;rwin.color.setHex(0xfff0b8).multiplyScalar(f);rg.forEach(g=>g.material.opacity=.45*f);lamps.forEach(g=>g.material.opacity=.6*f);key.position.set(MX,5,6);key.intensity=50*f;key.distance=30;mon.g.visible=true;mon.still();mon.g.position.set(MX+7.9,0,-.2);mon.A[0].a.rotation.z=-1.1;mon.A[1].a.rotation.x=-2.3;mon.tor.rotation.x=.25;mon.g.rotation.y=-1.9;shake=.05;C([MX-3,1.5,15],[MX-1.5,1.6,12],p,[MX+1.5,4.6,-3])}],
+[15,15,(p,t)=>{day();dr.rotation.y=-1.7+Math.sin(t*2)*.05;C([MX+1.2,1.7,8],[MX+.3,1.8,3],sm(p),[MX,1.9,-3])}],
+[16,16,(p,t)=>{key.position.set(400,3.4,-150);key.color.setHex(0xffd9a0);key.intensity=26;C([396.8,2.2,-146.6],[397.6,2.2,-146.8],p,[400.6,2.8,-153])}],
+[17,17,(p,t)=>{key.position.set(400,3.4,-150);key.color.setHex(0xffd9a0);key.intensity=26;C([401.4,1.7,-146.4],[400.7,.9,-147.2],sm(p),[400.2,.5,-149],[400.2,.25,-148.8])}],
+[18,18,(p,t)=>{cnd(t,.75-p*.35);C([200.6,1.7,-149.3],[201,1.6,-150],sm(p),[201.6,1.3,-151.4])}],
+[19,19,(p,t,T0)=>{cnd(t,.4);sit(t);const q=(t-T0-1.1)/1.2;if(q>0&&q<1){mon.g.visible=true;mon.walk(t*3);mon.g.position.set(lp(196,204,q),-3.5,-157);mon.g.rotation.y=Math.PI/2}salem.hd.rotation.y=lp(0,-.55,sm(p*2));C([200.9,2,-146.9],[200.6,2,-147.4],p,[199.9,1.9,-151])}],
+[20,20,(p,t)=>{cnd(t,.35);peek(sm(p*2.2));mon.hd.rotation.z=sm((p-.45)*3)*.5;key2.position.set(200,2.4,-151.5);key2.color.setHex(0x9fb6ff);key2.intensity=5;C([200.2,2,-148.6],[200.05,2.45,-151.1],sm(p),[200,2.4,-154.5],[200,2.6,-154.5])}],
+[21,21,(p,t)=>{cnd(t,.35);const q=cl(p*1.3);rc.position.set(1.6+q*.75,1.06-Math.max(0,q-.25)**2*1.75,-1.4+q*.4);rc.rotation.z=-q*1.9;key.position.set(201.6+q*.7,1.4-q*.7,-151.1);C([203,1.4,-148.7],[203,1.1,-148.9],p,[202,.9,-151.2],[202.2,.4,-151.1])}],
+[22,22,(p)=>{black=1}],
+[23,23,(p,t)=>{sit(t);salem.face('shut');peek(1);key2.position.set(200.6,2.4,-147.6);key2.color.setHex(0x7d9aff);key2.intensity=4;rc.f.visible=false;C([200.5,1.9,-146.9],[200.3,1.95,-147.5],p,[199.8,1.95,-151])}],
+[24,24,(p,t)=>{rc.f.visible=false;peek(1);mon.hd.rotation.y=sm((p-.15)*1.4)*1.5;key2.position.set(200,2.4,-151.5);key2.color.setHex(0x9fb6ff);key2.intensity=4;C([200,2.3,-150.2],[200,2.3,-150],p,[200,2.55,-154.5])}],
+[25,25,(p,t)=>{rc.f.visible=false;mon.g.visible=true;mon.walk(t*2.6);mon.g.position.x=0;mon.g.position.z=lp(-6,-17,p);mon.g.rotation.y=Math.PI;C([-1.2,1.3,4],[-1.2,1.4,4.6],p,[0,5,-12])}],
+[26,26,(p,t)=>{sit(t);salem.face('fear');rc.f.visible=false;key2.position.set(200.8,2.2,-147.4);key2.color.setHex(0xa8bcff);key2.intensity=5;C([200,1.9,-146.7],[199.9,2.05,-148.5],sm(p),[199.8,2.1,-151])}],
+[27,28,(p,t)=>{mon.g.visible=true;mon.still();mon.face(1,.5);mon.g.position.set(-3.2,0,-9);mon.g.rotation.y=-Math.PI/2;mon.tor.rotation.x=.75+Math.sin(t*1.5)*.03;mon.nk.rotation.x=.25;mon.A[0].u.rotation.x=-1.0-sm(p)*.35;mon.A[1].u.rotation.x=-.8-sm(p)*.3;mon.A[0].d.rotation.x=mon.A[1].d.rotation.x=.1;key.position.set(-5,2,-9);key.intensity=24;C([4,1.8,1],[2.6,2.6,-.8],sm(p),[-4.4,5.2,-9.2],null,60)}],
+[29,29,(p,t)=>{const z=lp(6,-22,p);salem.g.visible=true;salem.g.position.set(0,Math.abs(Math.sin(t*12))*.1,z);salem.g.rotation.y=0;salem.g.rotation.y=Math.PI;salem.face('fear');salem.walk(t*12,1);houses.forEach(o=>lit(o,o.z<z-1));shake=.03;C([1.2,2.8,12.5],[.4,2.8,-15.5],p,[0,1.6,2],[0,1.6,-26],62)}],
+[30,30,(p,t)=>{houses.forEach((o,i)=>lit(o,o.z<-12-p*90||h(i)>p*1.25));C([0,17,24],[0,15,21],p,[0,1,-16])}],
+[31,32,(p,t)=>{dark();C([0,1.4,10],[0,1.7,7],p,[0,5,-20],[0,9,-20])}],
+[33,33,(p,t)=>{dark();mon.g.visible=true;mon.still();mon.g.position.set(.2,0,-15);mon.g.rotation.y=Math.PI;C([0,1.6,6],[0,1.6,4],p,[.1,5,-15],null,50)}],
+[34,34,(p,t,T0)=>{dark();const u=t-T0,D=SN[34].e-T0;mon.g.visible=true;mon.still();mon.g.position.set(.2,0,-15);const tr=sm((u-.1)/1.5);mon.g.rotation.y=Math.PI*(1-tr);mon.face(tr>.35?1:0,.5);mon.hd.rotation.z=sm((u-1.7)/.6)*.45;
+  const r=cl((u-D-.9)/1.15);if(r>0){mon.walk(t*13);mon.face(r>.55?2:1,.6);mon.g.position.x=.1;mon.g.position.z=lp(-15,1.05,r*r);mon.tor.rotation.x=r*.95;mon.nk.rotation.x=-r*.75;shake=r*.09}
+  C([0,1.6,4],[0,1.6,4],0,[.1,lp(5,5.9,r),-15],null,50);if(r>.72){const q=sm((r-.72)/.2),v=new V3();mon.g.updateMatrixWorld(true);mon.hd.localToWorld(v.set(0,.72,0));const f=new V3(0,.72,3);mon.hd.localToWorld(f);f.lerpVectors(v,f,lp(1.1,.62,cl((u-D-2)/.6)));cam.position.lerp(f,q);const l=new V3(.1,5.9,-15).lerp(v,q);cam.lookAt(l);key.position.copy(cam.position);key.color.setHex(0xdfe6ff);key.intensity=2.4*q;shake=.05}
+  if(u>D+2.75)black=1}]];

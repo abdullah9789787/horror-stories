@@ -1,0 +1,6 @@
+function granny(t){gran.g.visible=true;const r=Math.sin(t*1.8)*.09;chair.rotation.x=r;gran.g.position.set(300,.0,-150.95);gran.g.rotation.x=r;gran.L.forEach(l=>l.rotation.x=-1.4);gran.A.forEach(a=>a.rotation.x=-.9);gran.face('flat');key2.position.set(300,3,-153);key2.color.setHex(0xb8c8ff);key2.intensity=26}
+function sit(t){salem.g.visible=true;salem.g.position.set(199.8,0,-150.6);salem.g.rotation.y=.1;salem.g.position.x+=Math.sin(t*38)*.006;salem.face('fear');salem.A[0].rotation.x=salem.A[1].rotation.x=-1.1;salem.A[0].rotation.z=.35;salem.A[1].rotation.z=-.35}
+function cnd(t,l){const f=.75+h(Math.floor(t*12))*.4;rc.b.scale.y=l;rc.b.position.y=.21*l;rc.f.position.y=.42*l;rc.f.scale.setScalar(f);key.position.set(201.6,1.75,-151.1);key.intensity=8*f}
+function peek(q){mon.g.visible=true;mon.still();mon.face(1,.55);mon.g.position.set(200,lp(-3.4,-6.65,q),-155.3);mon.g.rotation.y=0;mon.A[1].a.rotation.x=-2.6}
+function dark(){houses.forEach(o=>lit(o,false));hemi.intensity=.7;moon.intensity=2}
+function day(){hemi.color.setHex(0xc4ccd6);hemi.intensity=2;moon.color.setHex(0xfff0dd);moon.intensity=1.6;S.background.setHex(0x9aa5b0);S.fog.color.setHex(0x9aa5b0);stars.visible=moonB.visible=moonG.visible=false;lamps.forEach(g=>g.material.opacity=.35)}
