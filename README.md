@@ -17,3 +17,5 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 ## Publish
 - `published.json` records each post. Never post a part that is already in it. If a post's result is unclear, check the account's recent videos before trying again, never post twice.
 - The TikTok tool takes only a direct public link. Tried from the cloud on 2026-12-25 and failed: Litterbox (412 Invalid uploader), tmpfiles.org (connection reset), uguu.se (502). Use the owner's public GitHub repository.
+- Public link: https://raw.githubusercontent.com/abdullah9789787/horror-stories/main/stories/NNN-name/partN.mp4 (percent-encode the Arabic). Push first, then download it once and compare before posting.
+- At noon: if an earlier story has part 1 posted and part 2 not, post that part 2 at 12:00 instead of a new part 1. This applies on 2026-12-25: the owner had story 001 part 1 posted early at night and wants its part 2 at noon. The next new story then starts at noon on 2026-12-26, and midnight posts nothing in between.
