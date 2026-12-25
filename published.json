@@ -1,4 +1,5 @@
 [
  {"story": "001-البير", "part": 1, "posted_at": "2026-12-25T00:35+03:00", "tool_result": "accepted, no post id returned"},
- {"story": "001-البير", "part": 2, "posted_at": "2026-12-25T12:01+03:00", "tool_result": "accepted, no post id returned"}
+ {"story": "001-البير", "part": 2, "posted_at": "2026-12-25T12:01+03:00", "tool_result": "accepted, no post id returned"},
+ {"story": "002-أغنى-واحد", "part": 1, "posted_at": "2026-12-26T00:08+03:00", "tool_result": "accepted, no post id returned"}
 ]
