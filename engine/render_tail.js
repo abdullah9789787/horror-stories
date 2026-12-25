@@ -8,6 +8,6 @@ SH=PARTS[PART-1];window.render=t=>{shake=black=0;hemi.color.setHex(0x5a78c8);hem
  x.globalAlpha=.05;const n=noise[Math.floor(t*15)%3];for(let a=0;a<W;a+=256)for(let b=0;b<H;b+=256)x.drawImage(n,a,b);x.globalAlpha=1;
  const txt=(s,y,z,col,k=1)=>{x.save();x.translate(360,y);x.scale(k,k);x.direction='rtl';x.textAlign='center';x.textBaseline='middle';do{x.font=`800 ${z}px B`;z-=2}while(x.measureText(s).width>610);x.lineJoin='round';x.strokeStyle='#000';x.lineWidth=16;x.strokeText(s,0,3);x.fillStyle=col;x.fillText(s,0,0);x.restore()};
  for(const[s,a,b]of CAP)if(t>=a-.03&&t<b-.03){txt(s.replace(/[.،]+$/,''),900,66,RED.test(s)?'#ff3b3b':'#ffffff',Math.min(1,.75+(t-a+.03)*3));break}
- x.globalAlpha=.85;x.font='800 38px B';x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#c4161c';x.beginPath();x.roundRect(270,150,180,62,31);x.fill();x.fillStyle='#fff';x.fillText(PART==1?'بارت ١':'بارت ٢',360,184);x.globalAlpha=1;
+ if(LABEL){x.globalAlpha=.85;x.font='800 38px B';x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#c4161c';x.beginPath();x.roundRect(270,150,180,62,31);x.fill();x.fillStyle='#fff';x.fillText(LABEL,360,184)}x.globalAlpha=1;
  const z=t-(DUR-1.7);if(z>0){x.globalAlpha=cl(z*4);txt(END[0],590,82,'#ffffff');if(z>.35)txt(END[1],700,78,'#ff3b3b');x.globalAlpha=1}};
 window.ready=1;

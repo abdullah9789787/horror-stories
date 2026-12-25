@@ -25,11 +25,22 @@ def drip():t=T(.2);return verb(np.sin(2*np.pi*(900*t+1500*t*t))*np.exp(-t*30),2.
 def whoosh():t=T(1.1);return nz(1.1,200,2600)*np.sin(np.pi*t/1.1)**2*.22
 def riser():t=T(2);return nz(2,300,3000)*(t/2)**3*.18
 def breath():t=T(1.1);return verb(nz(1.1,300,1600)*np.sin(np.pi*t/1.1)**2,1.4,.4)*.13
+def ding():t=T(1.6);return verb(sum(np.sin(2*np.pi*f*t)*np.exp(-t*(3+k)) for k,f in enumerate((1318,1976,2637))),1.6,.4)*.08
 def rope():t=T(.4);return nz(.4,600,3200)*(np.sin(2*np.pi*9*t)>0)*np.exp(-t*2)*.09
 t=np.arange(N)/R;cut=DUR-1.7;env=np.interp(t,[0,1.2,DUR*.5,cut-.1,cut,DUR],[0,.8,.95,1.25,0 if P==2 else .7,0]);q=[c for c in cue if c[0]=='silence']
 for c in q:a=at(c);env*=np.interp(t,[a-.15,a,a+c[4],a+c[4]+.3],[1,.05,.05,1])
-m+=sum(np.sin(2*np.pi*f*t+2*np.sin(2*np.pi*(.07+i*.03)*t))/(1+i*.4) for i,f in enumerate((41.2,43.6,61.7,82.8,87.3)))*env*.045+nz(DUR,150,700)*(.55+.45*np.sin(2*np.pi*.11*t+1)*np.sin(2*np.pi*.047*t))*(env*.6+.06)*.1*np.interp(t,[cut-.1,cut],[1,.2])
-for i,b in enumerate(np.arange(.5,DUR*.45,.95)):x=T(1.6);n=440*2**(([76,79,75,83,76,82,75,71][(i+P*3)%8]-69)/12);add(b,verb(np.sin(2*np.pi*n*x)*np.exp(-x*4)+.3*np.sin(2*np.pi*n*2.76*x)*np.exp(-x*7),1.8,.45),.045)
+MOOD=json.load(open(D+'/story.json')).get('mood','horror')
+if MOOD=='horror':
+  m+=sum(np.sin(2*np.pi*f*t+2*np.sin(2*np.pi*(.07+i*.03)*t))/(1+i*.4) for i,f in enumerate((41.2,43.6,61.7,82.8,87.3)))*env*.045+nz(DUR,150,700)*(.55+.45*np.sin(2*np.pi*.11*t+1)*np.sin(2*np.pi*.047*t))*(env*.6+.06)*.1*np.interp(t,[cut-.1,cut],[1,.2])
+  for i,b in enumerate(np.arange(.5,DUR*.45,.95)):x=T(1.6);n=440*2**(([76,79,75,83,76,82,75,71][(i+P*3)%8]-69)/12);add(b,verb(np.sin(2*np.pi*n*x)*np.exp(-x*4)+.3*np.sin(2*np.pi*n*2.76*x)*np.exp(-x*7),1.8,.45),.045)
+else:
+  E=np.interp(t,[0,1,DUR-1.5,DUR],[0,1,1,0]);ch=[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]
+  for i,b in enumerate(np.arange(0,DUR,3.2)):
+    x=T(3.8);g=np.minimum(1,x/.8)*np.minimum(1,(3.8-x)/1)
+    add(b,sum(np.sin(2*np.pi*440*2**((n-69)/12)*x)+.3*np.sin(4*np.pi*440*2**((n-69)/12)*x) for n in ch[i%4])*g,.022)
+    for k in range(8):
+      y=T(1.4);n=440*2**((ch[i%4][[0,1,2,1,0,2,1,2][k]]+12*(1+(k in(2,5)))-69)/12);add(b+k*.4,verb((np.sin(2*np.pi*n*y)+.35*np.sin(4*np.pi*n*y))*np.exp(-y*3.8),1.6,.35),.055)
+  m*=E
 for c in cue:
   if c[0]=='silence':continue
   for i in range(c[5] if len(c)>5 else 1):add(at(c)+i*(c[6] if len(c)>6 else .5),globals()[c[0]](),c[4])

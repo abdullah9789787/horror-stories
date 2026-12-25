@@ -19,15 +19,17 @@ if MODE=='eleven':
     a=max(g[0]['start']-.05,(g[0]['start']+pv)/2 if k else 0);b=min(g[-1]['end']+.12,(g[-1]['end']+nx)/2)
     src.append((A[int(a*R):int(b*R)].copy(),[(q['text'],q['start']-a,q['end']-a) for q in g]))
 else:
-  import torch;from omnivoice import OmniVoice
+  import torch,time,hashlib;from omnivoice import OmniVoice
+  torch.set_num_threads(os.cpu_count())
   E=os.path.dirname(os.path.abspath(__file__));m=OmniVoice.from_pretrained(os.environ.get('OV_MODEL','k2-fsa/OmniVoice'),device_map='cpu',dtype=torch.float32)
   pr=m.create_voice_clone_prompt(ref_audio=E+'/narrator_ref.wav',ref_text='في قريتنا بير قديم، وله قانون واحد. إذا ناداك باسمك، لا ترد عليه.')
   for k,l in enumerate(L):
     if k in SK:src.append((np.zeros(R//2),[]));continue
-    torch.manual_seed(7+k);y=m.generate(text=l,language='afb',voice_clone_prompt=pr,num_step=24)[0];sf.write(f'{W}/f.wav',y,24000)
-    run(['ffmpeg','-y','-v','error','-i',f'{W}/f.wav','-af','loudnorm=I=-16:TP=-2,aresample=44100','-ac','1',f'{W}/f2.wav']);y=sf.read(f'{W}/f2.wav')[0]
+    t0=time.time();f=f'{W}/line_'+hashlib.md5(l.encode()).hexdigest()[:10]+'.wav'
+    if not os.path.exists(f):torch.manual_seed(7+k);sf.write(f,m.generate(text=l,language='afb',voice_clone_prompt=pr,num_step=16)[0],24000)
+    run(['ffmpeg','-y','-v','error','-i',f,'-af','loudnorm=I=-16:TP=-2,aresample=44100','-ac','1',f'{W}/f2.wav']);y=sf.read(f'{W}/f2.wav')[0]
     on=np.where(abs(y)>.01)[0];y=y[max(0,on[0]-1500):on[-1]+5000];d=len(y)/R-.1;c=np.cumsum([0]+[len(x)+1 for x in l.split()]);c=c/c[-1]*d+.03
-    src.append((y,[(x,c[i],c[i+1]) for i,x in enumerate(l.split())]));print('line',k,round(d,2),flush=True)
+    src.append((y,[(x,c[i],c[i+1]) for i,x in enumerate(l.split())]));print('line',k,round(d,2),'took',round(time.time()-t0),flush=True)
 def fin(k):
   y=src[k][0];y[:200]*=np.linspace(0,1,200);y[-400:]*=np.linspace(1,0,400);sf.write(f'{W}/c{k}.wav',y,R)
   g=k in p.get('ghost',[]);f=f'atempo={SP}'
@@ -42,7 +44,7 @@ for k,(y,sp,pad) in enumerate(C):
   t+=d+.04+p.get('gap',{}).get(str(k),0)
 for i in range(len(cap)-1):
   if cap[i+1][1]-cap[i][2]<.3:cap[i][2]=cap[i+1][1]
-DUR=float(p.get('target',30));tail=DUR-SN[-1]['b'];print('tail',round(tail,2),'(want 2.8 to 4.6)');json.dump(dict(SN=SN,CAP=cap,DUR=DUR,RED=p.get('red','$^'),END=p['end'],PART=P,TITLE=S['title']),open(f'{W}/tl.json','w'),ensure_ascii=False)
+DUR=float(p.get('target',30));tail=DUR-SN[-1]['b'];print('tail',round(tail,2),'(want 2.8 to 4.6)');json.dump(dict(SN=SN,CAP=cap,DUR=DUR,RED=p.get('red','$^'),END=p['end'],PART=P,TITLE=S['title'],LABEL=p.get('label',['','بارت ١','بارت ٢'][P])),open(f'{W}/tl.json','w'),ensure_ascii=False)
 sf.write(f'{W}/voice.wav',v[:int(DUR*R)],R)
 for s,l in zip(SN,L):print(s['a'],s['b'],l)
 print('DUR',DUR)
