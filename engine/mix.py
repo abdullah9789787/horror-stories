@@ -37,10 +37,19 @@ else:
   E=np.interp(t,[0,1,DUR-1.5,DUR],[0,1,1,0]);ch=[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]
   for i,b in enumerate(np.arange(0,DUR,3.2)):
     x=T(3.8);g=np.minimum(1,x/.8)*np.minimum(1,(3.8-x)/1)
-    add(b,sum(np.sin(2*np.pi*440*2**((n-69)/12)*x)+.3*np.sin(4*np.pi*440*2**((n-69)/12)*x) for n in ch[i%4])*g,.022)
+    add(b,sum(np.sin(2*np.pi*440*2**((n-69)/12)*x)+.3*np.sin(4*np.pi*440*2**((n-69)/12)*x) for n in ch[i%4])*g,.03)
     for k in range(8):
-      y=T(1.4);n=440*2**((ch[i%4][[0,1,2,1,0,2,1,2][k]]+12*(1+(k in(2,5)))-69)/12);add(b+k*.4,verb((np.sin(2*np.pi*n*y)+.35*np.sin(4*np.pi*n*y))*np.exp(-y*3.8),1.6,.35),.055)
+      y=T(1.4);n=440*2**((ch[i%4][[0,1,2,1,0,2,1,2][k]]+12*(1+(k in(2,5)))-69)/12);add(b+k*.4,verb((np.sin(2*np.pi*n*y)+.35*np.sin(4*np.pi*n*y))*np.exp(-y*3.8),1.6,.35),.075)
   m*=E
+if MOOD=='horror':
+  keep=m.copy();m[:]=0
+  for i,b in enumerate(np.arange(0,cut,3.2)):
+    x=T(3.8);g=np.minimum(1,x/.8)*np.minimum(1,(3.8-x)/1);ch=[[45,52,60],[41,48,57],[38,45,53],[40,47,56]][i%4]
+    add(b,sum(np.sin(2*np.pi*440*2**((n-69)/12)*x) for n in ch)*g,.022)
+    for k in range(4):
+      y=T(1.6);n=440*2**((ch[[0,1,2,1][k]]+24-69)/12);add(b+k*.8,verb((np.sin(2*np.pi*n*y)+.25*np.sin(4*np.pi*n*y))*np.exp(-y*3),1.8,.45),.04)
+  for c in q:a=at(c);m*=np.interp(t,[a-.15,a,a+c[4],a+c[4]+.3],[1,.15,.15,1])
+  m=keep+m*np.interp(t,[0,1,cut-.4,cut],[0,1,1,0])
 for c in cue:
   if c[0]=='silence':continue
   for i in range(c[5] if len(c)>5 else 1):add(at(c)+i*(c[6] if len(c)>6 else .5),globals()[c[0]](),c[4])
