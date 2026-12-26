@@ -44,7 +44,7 @@ for k,(y,sp,pad) in enumerate(C):
   t+=d+.04+p.get('gap',{}).get(str(k),0)
 for i in range(len(cap)-1):
   if cap[i+1][1]-cap[i][2]<.3:cap[i][2]=cap[i+1][1]
-DUR=float(p.get('target',30));tail=DUR-SN[-1]['b'];print('tail',round(tail,2),'(want 2.8 to 4.6)');json.dump(dict(SN=SN,CAP=cap,DUR=DUR,RED=p.get('red','$^'),END=p['end'],PART=P,TITLE=S['title'],LABEL=p.get('label',['','بارت ١','بارت ٢'][P])),open(f'{W}/tl.json','w'),ensure_ascii=False)
+DUR=float(p.get('target',30));tail=DUR-SN[-1]['b'];print('tail',round(tail,2),'(want 2.8 to 4.6)');json.dump(dict(SN=SN,CAP=cap,DUR=DUR,RED=p.get('red','$^'),END=p['end'],PART=P,TITLE=S['title'],HOOK=p.get('hook',''),LABEL=p.get('label',['','بارت ١','بارت ٢'][P])),open(f'{W}/tl.json','w'),ensure_ascii=False)
 sf.write(f'{W}/voice.wav',v[:int(DUR*R)],R)
 for s,l in zip(SN,L):print(s['a'],s['b'],l)
 print('DUR',DUR)
