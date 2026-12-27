@@ -4,5 +4,6 @@
  {"story": "002-أغنى-واحد", "part": 1, "posted_at": "2026-12-26T00:08+03:00", "tool_result": "accepted, no post id returned"},
  {"story": "003-كذبة", "part": 1, "posted_at": "2026-12-26T12:01+03:00", "tool_result": "accepted, no post id returned"},
  {"story": "003-كذبة", "part": 2, "posted_at": "2026-12-27T00:09+03:00", "tool_result": "accepted, no post id returned"},
- {"story": "004-رسالة", "part": 1, "posted_at": "2026-12-27T12:01+03:00", "tool_result": "accepted, no post id returned"}
+ {"story": "004-رسالة", "part": 1, "posted_at": "2026-12-27T12:01+03:00", "tool_result": "accepted, no post id returned"},
+ {"story": "004-رسالة", "part": 2, "posted_at": "2026-12-28T00:09+03:00", "tool_result": "accepted, no post id returned"}
 ]
