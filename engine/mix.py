@@ -29,7 +29,7 @@ def ding():t=T(1.6);return verb(sum(np.sin(2*np.pi*f*t)*np.exp(-t*(3+k)) for k,f
 def rope():t=T(.4);return nz(.4,600,3200)*(np.sin(2*np.pi*9*t)>0)*np.exp(-t*2)*.09
 t=np.arange(N)/R;cut=DUR-1.7;env=np.interp(t,[0,1.2,DUR*.5,cut-.1,cut,DUR],[0,.8,.95,1.25,0 if P==2 else .7,0]);q=[c for c in cue if c[0]=='silence']
 for c in q:a=at(c);env*=np.interp(t,[a-.15,a,a+c[4],a+c[4]+.3],[1,.05,.05,1])
-MOOD=json.load(open(D+'/story.json')).get('mood','horror')
+_S=json.load(open(D+'/story.json'));MOOD=_S['parts'][P-1].get('mood',_S.get('mood','horror'))
 if MOOD=='horror':
   m+=sum(np.sin(2*np.pi*f*t+2*np.sin(2*np.pi*(.07+i*.03)*t))/(1+i*.4) for i,f in enumerate((41.2,43.6,61.7,82.8,87.3)))*env*.045+nz(DUR,150,700)*(.55+.45*np.sin(2*np.pi*.11*t+1)*np.sin(2*np.pi*.047*t))*(env*.6+.06)*.1*np.interp(t,[cut-.1,cut],[1,.2])
   for i,b in enumerate(np.arange(.5,DUR*.45,.95)):x=T(1.6);n=440*2**(([76,79,75,83,76,82,75,71][(i+P*3)%8]-69)/12);add(b,verb(np.sin(2*np.pi*n*x)*np.exp(-x*4)+.3*np.sin(2*np.pi*n*2.76*x)*np.exp(-x*7),1.8,.45),.045)
