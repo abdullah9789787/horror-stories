@@ -34,7 +34,7 @@ const PARTS=[[
 [9,9,(p,t)=>{lamp(11,0xc8d4ff);five(60);at(me,RX-.4,0,Z-.2,.0);me.face('fear');C([RX-.4,2.2,Z+3.4],[RX-.4,2.2,Z+2.4],sm(p),[RX-.4,2,Z])}],
 [10,10,(p,t)=>{lamp(18,0xc8d4ff);five(60);const q=Math.max(0,p-.2)*2.2;open_(q);at(old,RX-2.6,0,Z-3.55);old.g.visible=p>.3;old.face('flat');C([RX-.9,2.3,Z+2.4],[RX-2,2.1,Z+.2],sm(p),[RX-2.6,1.8,Z-3.7])}]],
 [
-[0,0,(p,t)=>{lamp(15);five(1);open_(.3+p*1.5);at(old,RX-2.7,0,Z-3.2);old.face('flat');at(me,RX-1,0,Z-1.4,-2.3);me.face('wide');C([RX+.6,2.3,Z+2],[RX-.4,2.2,Z+1],sm(p),[RX-2.2,1.7,Z-2.8])}],
+[0,0,(p,t)=>{lamp(15);five(1);open_(.3+p*1.5);at(old,RX-2.7,0,Z-3.2);old.face('flat');C([RX-1.6,2.2,Z+1.6],[RX-2.4,2.1,Z-.2],sm(p),[RX-2.7,1.8,Z-3.2])}],
 [1,1,(p,t)=>{lamp(18);five(1);open_(1);at(old,RX-2.5,0,Z-2.4,.15);old.face('wide');C([RX-2.3,2.35,Z+.4],[RX-2.35,2.35,Z-.3],sm(p),[RX-2.5,2.2,Z-2.4])}],
 [2,4,(p,t)=>{lamp(16);five(2);open_(1);at(old,RX-1.1,0,Z-1,.85);old.face(p>.65?'shut':'flat');old.A[1].rotation.x=p<.65?-1.5+Math.sin(t*5)*.2:0;at(me,RX+.7,0,Z-.2,-.85);me.face(p>.4?'fear':'wide');C([RX+.3,2.3,Z+4.4],[RX-.2,2.2,Z+3.4],p,[RX-.2,1.7,Z-.6])}],
 [5,5,(p,t)=>{lamp(14);five(3);open_(1);at(old,RX-.5,0,Z,.1);old.face('shut');lean(old,.12);old.A[1].rotation.x=-2.3;old.A[1].rotation.z=-.4;C([RX-.3,2.2,Z+3.6],[RX-.45,2.2,Z+2.5],sm(p),[RX-.5,2,Z])}],
