@@ -24,3 +24,8 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 - `published.json` records each post. Never post a part that is already in it. If a post's result is unclear, check the account's recent videos before trying again, never post twice.
 - The TikTok tool takes only a direct public link. Tried from the cloud on 2026-12-25 and failed: Litterbox (412 Invalid uploader), tmpfiles.org (connection reset), uguu.se (502). Use the owner's public GitHub repository.
 - Public link: https://raw.githubusercontent.com/abdullah9789787/horror-stories/main/stories/NNN-name/partN.mp4 (percent-encode the Arabic). Push first, then download it once and compare before posting.
+
+## "What if" videos (space simulation style)
+- Folder `whatif/NNN-name/`: `story.json` (one part), `scene.js`, `cues.json`, `captions.json`. Textures in `whatif/tex` (NASA Blue Marble and night lights, from the three-globe package).
+- Voice as for stories, then `RENDER=whatif.js engine/stills.sh DIR 1` and `RENDER=whatif.js engine/finish.sh DIR 1`.
+- Facts must be right; say "about" for estimates; keep the "محاكاة تخيلية" label on screen. Do not post one until the owner says so.
