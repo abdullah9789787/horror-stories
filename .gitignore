@@ -1,2 +1,3 @@
 stories/*/build*/
 __pycache__/
+whatif/*/build*/
