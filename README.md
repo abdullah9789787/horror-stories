@@ -1,4 +1,6 @@
-# Daily Arabic 3D stories (one story a day, two parts)
+# Daily Arabic 3D videos
+
+Current plan: only "What if" videos, see the last section. The story guide below is kept for reference.
 
 Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight the same night.
 
@@ -28,4 +30,8 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 ## "What if" videos (space simulation style)
 - Folder `whatif/NNN-name/`: `story.json` (one part), `scene.js`, `cues.json`, `captions.json`. Textures in `whatif/tex` (NASA Blue Marble and night lights, from the three-globe package).
 - Voice as for stories, then `RENDER=whatif.js engine/stills.sh DIR 1` and `RENDER=whatif.js engine/finish.sh DIR 1`.
-- Facts must be right; say "about" for estimates; keep the "محاكاة تخيلية" label on screen. Do not post one until the owner says so.
+- Facts must be right; say "about" for estimates; keep the "محاكاة تخيلية" label on screen.
+- Since 2026-12-28 the owner wants ONLY these videos, no more daily stories: one at 12:00 noon and one at 00:00 midnight, Kuwait time. Each is complete in 30 to 40 s, script under 380 characters (about 24,000 ElevenLabs characters a month for two a day).
+- New topic every time (read the earlier `whatif/*/story.json`). First 2.6 s: huge question on screen and the event starting. One changing number on screen (clock, temperature, speed). End with a one-word question. Light background music always.
+- `whatif/001-الشمس/scene.js` is the model to copy: Earth shader (day, city lights, ice), Moon, Sun, stars, captions, badge. Change the scenes, not only the text.
+- Published entries use `"story": "whatif/NNN-name"`, `"part": 1`.
