@@ -35,3 +35,4 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 - New topic every time (read the earlier `whatif/*/story.json`). First 2.6 s: huge question on screen and the event starting. One changing number on screen (clock, temperature, speed). End with a one-word question. Light background music always.
 - `whatif/001-الشمس/scene.js` is the model to copy: Earth shader (day, city lights, ice), Moon, Sun, stars, captions, badge. Change the scenes, not only the text.
 - Published entries use `"story": "whatif/NNN-name"`, `"part": 1`.
+- Voice since 2026-12-28: ElevenLabs Starter, about 30,000 credits a month (renews around the 28th). Use voice Saad for every video, one generation each, and keep the script with tags under 420 credits (two a day is about 25,000). Free voice only if credits run out; tell the owner if it happens.
