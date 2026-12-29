@@ -36,3 +36,8 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 - `whatif/001-الشمس/scene.js` is the model to copy: Earth shader (day, city lights, ice), Moon, Sun, stars, captions, badge. Change the scenes, not only the text.
 - Published entries use `"story": "whatif/NNN-name"`, `"part": 1`.
 - Voice since 2026-12-28: ElevenLabs Starter, about 30,000 credits a month (renews around the 28th). Use voice Saad for every video, one generation each, and keep the script with tags under 420 credits (two a day is about 25,000). Free voice only if credits run out; tell the owner if it happens.
+
+## Variety (owner, 2026-12-29: not every video about space)
+- Rotate topic types, never two of the same type in a row: (1) "ماذا لو" (space, Earth, body, sea...), (2) Gulf folk jinn and tales from heritage (بو درياه، أم السعف والليف، الطنطل، أم حمار...), told as folklore ("أهلنا قالوا"), label "من التراث", never as fact, not gory, (3) a surprising true fact (checked).
+- All still live in `whatif/NNN-name/` so the queue stays one list. Folklore uses the blocky 3D engine: `shots.js` with `engine/finish.sh DIR 1` (no RENDER); copy `whatif/003-حمارة-القايلة`.
+
