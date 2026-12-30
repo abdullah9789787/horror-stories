@@ -9,5 +9,6 @@
  {"story": "whatif/001-الشمس", "part": 1, "posted_at": "2026-12-28T12:01+03:00", "tool_result": "accepted, no post id returned"},
  {"story": "whatif/002-وقفت", "part": 1, "posted_at": "2026-12-29T00:09+03:00", "tool_result": "accepted, no post id returned"},
  {"story": "whatif/003-حمارة-القايلة", "part": 1, "posted_at": "2026-12-29T12:01+03:00", "tool_result": "accepted, no post id returned"},
- {"story": "whatif/004-أخطبوط", "part": 1, "posted_at": "2026-12-30T00:09+03:00", "tool_result": "accepted, no post id returned"}
+ {"story": "whatif/004-أخطبوط", "part": 1, "posted_at": "2026-12-30T00:09+03:00", "tool_result": "accepted, no post id returned"},
+ {"story": "whatif/005-بو-درياه", "part": 1, "posted_at": "2026-12-30T12:00+03:00", "tool_result": "accepted, no post id returned"}
 ]
