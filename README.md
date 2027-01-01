@@ -40,4 +40,4 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 ## Variety (owner, 2026-12-29: not every video about space)
 - Rotate topic types, never two of the same type in a row: (1) "ماذا لو" (space, Earth, body, sea...), (2) Gulf folk jinn and tales from heritage (بو درياه، أم السعف والليف، الطنطل، أم حمار...), told as folklore ("أهلنا قالوا"), label "من التراث", never as fact, not gory, (3) a surprising true fact (checked).
 - All still live in `whatif/NNN-name/` so the queue stays one list. Folklore uses the blocky 3D engine: `shots.js` with `engine/finish.sh DIR 1` (no RENDER); copy `whatif/003-حمارة-القايلة`.
-
+- (4) Religious videos (owner, 2027-01-01), genre "ديني", about one in four. Stories from the Quran or well-known authentic hadith only, with the source (sura and verse) on screen and in the caption. Retell the meaning in dialect; show verse text exactly, never let the AI voice recite it. Never draw or voice a prophet, companion or angel: show places, animals, light. No fatwas, sects, politics or disputed matters. Copy `whatif/012-النملة`.
