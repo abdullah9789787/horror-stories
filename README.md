@@ -1,6 +1,6 @@
 # Daily Arabic 3D videos
 
-Current plan: only "What if" videos, see the last section. The story guide below is kept for reference.
+Current plan: see the last section, "Two a day", which overrides anything older. The story guide below is kept for reference.
 
 Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight the same night.
 
@@ -41,3 +41,9 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 - Rotate topic types, never two of the same type in a row: (1) "ماذا لو" (space, Earth, body, sea...), (2) Gulf folk jinn and tales from heritage (بو درياه، أم السعف والليف، الطنطل، أم حمار...), told as folklore ("أهلنا قالوا"), label "من التراث", never as fact, not gory, (3) a surprising true fact (checked).
 - All still live in `whatif/NNN-name/` so the queue stays one list. Folklore uses the blocky 3D engine: `shots.js` with `engine/finish.sh DIR 1` (no RENDER); copy `whatif/003-حمارة-القايلة`.
 - (4) Religious videos (owner, 2027-01-01), genre "ديني", about one in four. Stories from the Quran or well-known authentic hadith only, with the source (sura and verse) on screen and in the caption. Retell the meaning in dialect; show verse text exactly, never let the AI voice recite it. Never draw or voice a prophet, companion or angel: show places, animals, light. No fatwas, sects, politics or disputed matters. Copy `whatif/012-النملة`.
+
+## Two a day (owner, 2027-01-01; overrides older rules)
+- 12:00 noon: a random topic (genre not "ديني"), rotating the types above. 00:00 midnight: a religious story (genre "ديني"). Each slot takes the oldest unposted video of its kind.
+- Length about a minute: 50 to 60 s, 14 to 16 lines. Keep the script with tags under 480 ElevenLabs credits (it costs about 12 a second of speech) so two a day last until the renewal on the 28th; use pauses and pictures for the rest.
+- Religious videos have NO music: `"mood": "none"` (soft wind only), and no `ding` cues. Light music stays in the others.
+- `engine/add_lines.py DIR GENERATION_ID LINE` joins a second voice generation into a finished video (lines in story.json `extra`, sounds in `extra_cues.json`).
