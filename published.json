@@ -14,5 +14,6 @@
  {"story": "whatif/006-القمر", "part": 1, "posted_at": "2026-12-31T00:09+03:00", "tool_result": "accepted, no post id returned"},
  {"story": "whatif/007-أم-السعف", "part": 1, "posted_at": "2026-12-31T12:00+03:00", "tool_result": "accepted, no post id returned"},
  {"story": "whatif/008-رأس-السنة", "part": 1, "posted_at": "2027-01-01T00:09+03:00", "tool_result": "accepted, no post id returned"},
- {"story": "whatif/009-بدون-بشر", "part": 1, "posted_at": "2027-01-01T12:00+03:00", "tool_result": "accepted, no post id returned"}
+ {"story": "whatif/009-بدون-بشر", "part": 1, "posted_at": "2027-01-01T12:00+03:00", "tool_result": "accepted, no post id returned"},
+ {"story": "whatif/012-النملة", "part": 1, "posted_at": "2027-01-02T00:09+03:00", "tool_result": "accepted, no post id returned"}
 ]
