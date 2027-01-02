@@ -34,6 +34,16 @@ if MOOD=='horror':
   m+=sum(np.sin(2*np.pi*f*t+2*np.sin(2*np.pi*(.07+i*.03)*t))/(1+i*.4) for i,f in enumerate((41.2,43.6,61.7,82.8,87.3)))*env*.045+nz(DUR,150,700)*(.55+.45*np.sin(2*np.pi*.11*t+1)*np.sin(2*np.pi*.047*t))*(env*.6+.06)*.1*np.interp(t,[cut-.1,cut],[1,.2])
   for i,b in enumerate(np.arange(.5,DUR*.45,.95)):x=T(1.6);n=440*2**(([76,79,75,83,76,82,75,71][(i+P*3)%8]-69)/12);add(b,verb(np.sin(2*np.pi*n*x)*np.exp(-x*4)+.3*np.sin(2*np.pi*n*2.76*x)*np.exp(-x*7),1.8,.45),.045)
 elif MOOD=='none':m+=nz(DUR,120,600)*(.6+.4*np.sin(2*np.pi*.09*t))*np.interp(t,[0,1,DUR-1.5,DUR],[0,1,1,0])*.02
+elif MOOD=='epic':
+  E=np.interp(t,[0,.6,DUR*.6,DUR-1.5,DUR],[0,.8,1,1,0]);x=T(.8);big=verb(np.sin(2*np.pi*(52*x+2*(1-np.exp(-x*18))))*np.exp(-x*7)+nz(.8,80,420)*np.exp(-x*22)*.4,1.6,.35);x=T(.25);sm=verb(np.sin(2*np.pi*(96*x+1*(1-np.exp(-x*30))))*np.exp(-x*17)+nz(.25,300,1800)*np.exp(-x*40)*.3,1,.3)
+  for b in np.arange(0,DUR-1,2.4):
+    for o,g in((0,1),(.9,.6),(1.2,.9)):add(b+o,big,g*.16)
+    for o in(.3,.6,1.5,1.65,1.8,2.1):add(b+o,sm,.085)
+  for i,b in enumerate(np.arange(0,DUR,4.8)):
+    x=T(5.2);g=np.minimum(1,x/.7)*np.minimum(1,(5.2-x)/.9)
+    for n in[[38,45,50,57],[34,41,50,53],[41,48,53,57],[36,43,52,55]][i%4]:
+      q=440*2**((n-69)/12);add(b,sum(np.sin(2*np.pi*q*h*x+.25*np.sin(2*np.pi*5*x))/h**1.5 for h in range(1,7))*g,.022)
+  m*=E
 else:
   E=np.interp(t,[0,1,DUR-1.5,DUR],[0,1,1,0]);ch=[[57,60,64],[53,57,60],[48,55,64],[55,59,62]]
   for i,b in enumerate(np.arange(0,DUR,3.2)):
