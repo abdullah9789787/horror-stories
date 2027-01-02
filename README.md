@@ -47,3 +47,4 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 - Length about 30 s, 30 to 34 at most, 8 or 9 lines (owner, 2027-01-02, after trying a minute). Keep the script with tags under 340 ElevenLabs credits.
 - Religious videos have NO music: `"mood": "none"` (soft wind only), and no `ding` cues. Light music stays in the others.
 - `engine/add_lines.py DIR GENERATION_ID LINE` joins a second voice generation into a finished video (lines in story.json `extra`, sounds in `extra_cues.json`).
+- `news/` holds one-off news explainers the owner asks for. They are outside the daily queue: never post one without a clear yes, check the facts again just before posting, show sources and the "رسم توضيحي" label, no real siren sounds, sites or damage.

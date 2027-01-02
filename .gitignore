@@ -1,3 +1,4 @@
 stories/*/build*/
 __pycache__/
 whatif/*/build*/
+news/*/build1/

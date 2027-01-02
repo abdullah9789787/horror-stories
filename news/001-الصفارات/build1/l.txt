@@ -1,4 +1,0 @@
-file seg00.mp4
-file seg01.mp4
-file seg02.mp4
-file seg03.mp4
