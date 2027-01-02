@@ -44,6 +44,6 @@ Schedule (Kuwait time, UTC+3): part 1 at 12:00 noon, part 2 at 00:00 midnight th
 
 ## Two a day (owner, 2027-01-01; overrides older rules)
 - 12:00 noon: a random topic (genre not "ديني"), rotating the types above. 00:00 midnight: a religious story (genre "ديني"). Each slot takes the oldest unposted video of its kind.
-- Length about a minute: 50 to 60 s, 14 to 16 lines. Keep the script with tags under 480 ElevenLabs credits (it costs about 12 a second of speech) so two a day last until the renewal on the 28th; use pauses and pictures for the rest.
+- Length about 30 s, 30 to 34 at most, 8 or 9 lines (owner, 2027-01-02, after trying a minute). Keep the script with tags under 340 ElevenLabs credits.
 - Religious videos have NO music: `"mood": "none"` (soft wind only), and no `ding` cues. Light music stays in the others.
 - `engine/add_lines.py DIR GENERATION_ID LINE` joins a second voice generation into a finished video (lines in story.json `extra`, sounds in `extra_cues.json`).
